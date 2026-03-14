@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>24/7 Live TV</title>
+
+<style>
+
+body{
+background:#000;
+color:white;
+font-family:Arial;
+margin:0;
+}
+
+header{
+background:#111;
+padding:15px;
+text-align:center;
+font-size:24px;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+}
+
+.player{
+flex:3;
+padding:10px;
+}
+
+.chat{
+flex:1;
+padding:10px;
+}
+
+iframe{
+width:100%;
+height:500px;
+border:none;
+}
+
+.controls{
+text-align:center;
+margin-top:10px;
+}
+
+button{
+padding:10px 20px;
+margin:5px;
+background:red;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff3333;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+🔴 24/7 LIVE STREAM TV
+</header>
+
+<div class="container">
+
+<div class="player">
+
+<iframe id="player"
+src="https://www.youtube.com/embed/VIDEOID1?autoplay=1">
+</iframe>
+
+<div class="controls">
+
+<button onclick="prev()">Previous</button>
+<button onclick="next()">Next</button>
+
+</div>
+
+</div>
+
+<div class="chat">
+
+<iframe
+src="https://www.youtube.com/live_chat?v=VIDEOID1&embed_domain=YOURDOMAIN">
+</iframe>
+
+</div>
+
+</div>
+
+<script>
+
+var streams = [
+
+"VIDEOID1",
+"VIDEOID2",
+"VIDEOID3",
+"VIDEOID4"
+
+];
+
+var current = 0;
+
+function loadStream(){
+
+document.getElementById("player").src =
+"https://www.youtube.com/embed/" + streams[current] + "?autoplay=1";
+
+}
+
+function next(){
+
+current++;
+
+if(current >= streams.length){
+
+current = 0;
+
+}
+
+loadStream();
+
+}
+
+function prev(){
+
+current--;
+
+if(current < 0){
+
+current = streams.length - 1;
+
+}
+
+loadStream();
+
+}
+
+// auto switch every 20 minutes
+
+setInterval(function(){
+
+next();
+
+},1200000);
+
+</script>
+
+</body>
+</html>
